@@ -1,0 +1,10 @@
+node_modules/
+web/dist/
+data/
+.env
+.env.*
+*.log
+.DS_Store
+# Có thông tin khách hoặc dữ liệu thật: chuyển riêng, không đẩy lên repo công khai
+plan/
+*.goi

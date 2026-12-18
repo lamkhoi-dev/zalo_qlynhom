@@ -1,0 +1,23 @@
+# Chạy tool sổ điểm như một dịch vụ: máy khởi động lại hay tool lỗi thì tự chạy lại.
+[Unit]
+Description=So diem nhom xe (Zalo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=sodiem
+WorkingDirectory=/opt/so-diem
+ExecStart=/usr/bin/node server/main.ts
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4310 BEHIND_PROXY=1 DATA_DIR=/var/lib/so-diem
+# Chỉ cần cho lần chạy đầu: APP_PASSWORD=... (sau đó đổi mật khẩu trên web)
+EnvironmentFile=-/etc/so-diem.env
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/so-diem
+
+[Install]
+WantedBy=multi-user.target

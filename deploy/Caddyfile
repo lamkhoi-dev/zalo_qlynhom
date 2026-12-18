@@ -1,0 +1,8 @@
+# Caddy tự xin chứng chỉ HTTPS cho tên miền. Thay so-diem.example.vn bằng tên miền thật (đã trỏ về IP máy chủ).
+so-diem.example.vn {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:4310 {
+		# Luồng cập nhật trực tiếp (SSE) phải đẩy ngay, không gom lại.
+		flush_interval -1
+	}
+}

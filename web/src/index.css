@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
+@import '@fontsource/barlow-condensed/700.css';
+
+@theme {
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-plate: 'Barlow Condensed', 'Barlow', sans-serif;
+  --color-plane: #eef1f4;
+  --color-surface: #ffffff;
+  --color-sunk: #f6f8fa;
+  --color-ink: #14212b;
+  --color-ink-2: #566673;
+  --color-line: #dbe1e6;
+  --color-navy: #12324a;
+  --color-navy-2: #1c4a6b;
+  --color-pos: #1f6fd6;
+  --color-neg: #d43a2f;
+  --color-neg-ink: #b02a20;
+  --color-plate: #ffc629;
+  --color-warn-soft: #fff4d1;
+  --color-neg-soft: #fdeceb;
+}
+
+@layer base {
+  /* Màn hình càng rộng chữ càng to: 16px ở laptop, khoảng 20px ở màn 2240, tối đa 23px. Mọi kích thước tính theo rem nên cả giao diện phóng theo. */
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; font-size: clamp(100%, 0.45rem + 0.58vw, 144%); }
+  body { background: var(--color-plane); color: var(--color-ink); font-size: 1rem; line-height: 1.45; }
+  button, select, summary, label[for] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  :focus-visible { outline: 2px solid var(--color-pos); outline-offset: 2px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(18 33 43 / 0.45); }
+}
+
+@layer components {
+  .card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.625rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.5rem; padding: 0 0.9rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.9375rem; white-space: nowrap; }
+  .btn-main { background: var(--color-navy); color: #fff; }
+  .btn-main:hover:not(:disabled) { background: var(--color-navy-2); }
+  .btn-line { background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-ink); }
+  .btn-line:hover:not(:disabled) { background: var(--color-sunk); border-color: #b9c4cd; }
+  .btn-danger { background: var(--color-surface); border: 1px solid #efc3bf; color: var(--color-neg-ink); }
+  .btn-danger:hover:not(:disabled) { background: var(--color-neg-soft); }
+  .field { width: 100%; min-height: 2.5rem; padding: 0.45rem 0.7rem; border: 1px solid #c3cdd5; border-radius: 0.5rem; background: var(--color-surface); font-size: 1rem; }
+  .num { font-variant-numeric: tabular-nums; }
+  /* Điểm của một lịch, làm theo biển số xe dịch vụ: nền vàng, chữ đen. */
+  .plate { display: inline-flex; align-items: center; justify-content: center; min-width: 2.6rem; height: 1.6rem; padding: 0 0.45rem; border: 1.5px solid var(--color-ink); border-radius: 5px; background: var(--color-plate); font-family: var(--font-plate); font-weight: 700; font-size: 1.15rem; line-height: 1; color: var(--color-ink); }
+  .plate-empty { background: var(--color-surface); border-style: dashed; color: var(--color-ink-2); }
+  .plate-off { background: var(--color-sunk); border-color: #aab5be; color: #7b8994; text-decoration: line-through; }
+}
+
+@keyframes bump { from { background-color: #ffe9a6; } to { background-color: transparent; } }
+.bump { animation: bump 1.6s ease-out; }
+@media (prefers-reduced-motion: reduce) { .bump { animation: none; } }
